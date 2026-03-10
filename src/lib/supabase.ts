@@ -10,10 +10,11 @@ export type Project = {
   token: string
   customer_name: string
   customer_email: string
+  customer_note: string
   design1_name: string
-  design1_image_urls: string[]   // array of image URLs
+  design1_image_urls: string[]
   design2_name: string
-  design2_image_urls: string[]   // array of image URLs
+  design2_image_urls: string[]
   status: 'pending' | 'submitted'
   created_at: string
 }

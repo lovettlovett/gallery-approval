@@ -424,7 +424,7 @@ function AnnotatableImage({ images, title, annotations, onChange, onExpand }: {
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
             </svg>
-            {annotating ? 'Done adding notes' : 'Add notes on specific frames'}
+            {annotating ? 'Done adding pins' : 'Add pins'}
           </button>
           {totalPins > 0 && (
             <span style={{ fontSize: '12px', color: 'var(--muted)', letterSpacing: '0.04em' }}>
@@ -720,7 +720,8 @@ export default function ApprovePage() {
         position: 'sticky', top: 0, zIndex: 100,
       }}>
         <div style={{ fontFamily: 'Cormorant Garamond, serif', fontSize: '22px', fontWeight: 400, letterSpacing: '0.06em', color: 'var(--ink)' }}>
-GW Proposal Review       </div>
+          Frame <span style={{ color: 'var(--sienna)', fontStyle: 'italic' }}>&</span> Form
+        </div>
         <div style={{ fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--muted)' }}>
           Gallery Wall Approval
         </div>
@@ -735,9 +736,23 @@ GW Proposal Review       </div>
           Hello, <em style={{ fontStyle: 'italic', color: 'var(--sienna)' }}>{project?.customer_name}.</em>
           <br />Here are your gallery wall designs.
         </h1>
-        <p style={{ fontSize: '15px', lineHeight: 1.75, color: 'var(--muted)', maxWidth: '560px' }}>
+        <p style={{ fontSize: '15px', lineHeight: 1.75, color: 'var(--muted)', maxWidth: '560px', marginBottom: project?.customer_note ? '28px' : '0' }}>
           Review each design below. Click <strong style={{ fontWeight: 500, color: 'var(--charcoal)' }}>Expand</strong> for a full-screen view, or <strong style={{ fontWeight: 500, color: 'var(--charcoal)' }}>Add pins</strong> to drop notes directly onto specific areas.
         </p>
+
+        {project?.customer_note && (
+          <div style={{
+            background: '#FDFAF7', border: '1px solid var(--border)', borderLeft: '3px solid var(--clay)',
+            borderRadius: '0 4px 4px 0', padding: '18px 22px', maxWidth: '560px',
+          }}>
+            <div style={{ fontSize: '10px', letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--clay)', marginBottom: '8px', fontWeight: 500 }}>
+              A note from your framer
+            </div>
+            <p style={{ fontSize: '14px', lineHeight: 1.7, color: 'var(--charcoal)', margin: 0, fontWeight: 300 }}>
+              {project.customer_note}
+            </p>
+          </div>
+        )}
       </div>
 
       <section style={{ padding: '0 48px 64px' }}>
