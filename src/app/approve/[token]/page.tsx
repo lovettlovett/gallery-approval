@@ -720,7 +720,7 @@ export default function ApprovePage() {
         position: 'sticky', top: 0, zIndex: 100,
       }}>
         <div style={{ fontFamily: 'Cormorant Garamond, serif', fontSize: '22px', fontWeight: 400, letterSpacing: '0.06em', color: 'var(--ink)' }}>
-Framebridge        </div>
+GW Proposal Review       </div>
         <div style={{ fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--muted)' }}>
           Gallery Wall Approval
         </div>
