@@ -138,9 +138,11 @@ export default function AdminDashboard() {
               >
                 {/* Customer */}
                 <div>
-                  <div style={{ fontFamily: 'Cormorant Garamond, serif', fontSize: '17px', color: 'var(--ink)', fontWeight: 400 }}>
-                    {p.customer_name}
-                  </div>
+                  <Link href={`/admin/projects/${p.id}`} style={{ textDecoration: 'none' }}>
+                    <div style={{ fontFamily: 'Cormorant Garamond, serif', fontSize: '17px', color: 'var(--ink)', fontWeight: 400, textDecoration: 'underline', textUnderlineOffset: '3px', textDecorationColor: 'var(--border)' }}>
+                      {p.customer_name}
+                    </div>
+                  </Link>
                   <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '2px' }}>
                     {p.customer_email}
                   </div>
